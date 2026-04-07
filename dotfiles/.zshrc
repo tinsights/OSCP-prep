@@ -322,3 +322,7 @@ getnet() {
     export IP_CIDR=$(ip addr show "$INTERFACE" | grep -Po 'inet \K[\d.]+/[\d.]+')
     echo "The IP address for $INTERFACE is: $IP_CIDR"
 }
+
+get_ports() {
+    awk '/open/ {split($1, a, "/"); print a[1]}' "$1" | paste -sd,
+}
