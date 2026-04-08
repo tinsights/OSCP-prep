@@ -323,6 +323,32 @@ getnet() {
     echo "The IP address for $INTERFACE is: $IP_CIDR"
 }
 
-get_ports() {
-    awk '/open/ {split($1, a, "/"); print a[1]}' "$1" | paste -sd,
+getports() {
+	export PORTS=$(awk '/open/ {split($1, a, "/"); print a[1]}' "$1" | xargs | sed 's/ /,/g')
+	echo $PORTS
+}
+
+# what dis do :points down:
+export NMAP_PRIVILEGED=""
+nmapfast() {
+  nmap_output=nmap/tcp_full
+  command nmap -sS -n --disable-arp-ping --source-port=53 -Pn -T4 --min-rate 1000 -p- -v $1 -oA $nmap_output \
+    | sed -u 's|[0-9]\+/tcp|\x1b\[1;32m\0\x1b\[0m|'
+  ports=$(cat $nmap_output \
+    | grep ^[1-9] \
+    | cut -d/ -f1 \
+    | xargs \
+    | sed 's/ /,/g')
+  echo ""
+  echo "======================================="
+  echo ""
+  echo "    PORTS"
+  echo "    -----  \e[1;31m"
+  echo "    $ports \e[0;00m"
+  echo ""
+  grc nmap --disable-arp-ping --source-port=53 -n -Pn -sSCV --min-rate=1000 -T4 -p$ports $1 -v -oA nmap/services
+  echo ""
+  echo "======================================="
+  echo ""
+  command nmap -Pn -sU --top-ports 100 -v $1 | sed -u 's|[0-9]\+/udp|\x1b\[1;34m\0\x1b\[0m|'
 }

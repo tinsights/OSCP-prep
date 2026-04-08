@@ -1,0 +1,3 @@
+[submodule "oscp-prep-checklist"]
+	path = oscp-prep-checklist
+	url = git@github.com:jeffaf/oscp-prep-checklist.git
