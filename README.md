@@ -28,9 +28,9 @@
 
 ## Readings / etc:
 ### Writeup / Blogs:
-1. [OSCP via CPTS by @tiagomanunes](https://tiagomanunes.github.io/articles/oscp-via-cpts/)
-2. [OSCP vs CPTS by @madfox](https://0xfa7e.github.io/post/cpts-vs-oscp/#30-conclusion)
-3. [What NOT to study for OSCP by Jeff Baron](https://www.reddit.com/r/oscp/comments/1saijrp/what_not_to_study_for_the_oscp/)
+1. [OSCP via CPTS](https://tiagomanunes.github.io/articles/oscp-via-cpts/) by [@tiagomanunes](https://tiagomanunes.github.io/)
+2. [OSCP vs CPTS by](https://0xfa7e.github.io/post/cpts-vs-oscp/#30-conclusion) by [@madfox](https://0xfa7e.github.io/)
+3. [What NOT to study for OSCP](https://www.reddit.com/r/oscp/comments/1saijrp/what_not_to_study_for_the_oscp/) by [Jeff Baron](https://github.com/jeffaf)
 
 ### Communities:
 
