@@ -1,0 +1,21 @@
+# OSCP Prep!!!!
+
+## Resources
+### Official OffSec Resources
+
+1. [Candidates Handbook] (https://help.offsec.com/hc/en-us/articles/40393367449108-OSCP-Candidate-Handbook)
+
+### Unofficial Resources
+
+1. [TJNull's list](https://docs.google.com/spreadsheets/u/1/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/htmlview)
+2. [IppSec Search](https://ippsec.rocks/?#)
+
+## Writeup / Blogs:
+1. [OSCP via CPTS by @tiagomanunes](https://tiagomanunes.github.io/articles/oscp-via-cpts/)
+2. [OSCP vs CPTS by @madfox](https://0xfa7e.github.io/post/cpts-vs-oscp/#30-conclusion)
+3. [What NOT to study for OSCP by Jeff Baron](https://www.reddit.com/r/oscp/comments/1saijrp/what_not_to_study_for_the_oscp/)
+
+## Communities:
+
+1. [OSCP Reddit](https://www.reddit.com/r/oscp/top/?t=year)
+2. [OSCP Discord](https://discord.com/invite/offsec)
