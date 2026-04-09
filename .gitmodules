@@ -1,3 +1,6 @@
 [submodule "oscp-prep-checklist"]
 	path = checklist
 	url = git@github.com:jeffaf/oscp-prep-checklist.git
+[submodule "TJNull-Stuff"]
+	path = TJNull-Stuff
+	url = git@github.com:tjnull/OSCP-Stuff.git
