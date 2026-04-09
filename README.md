@@ -10,6 +10,22 @@
 1. [TJNull's list](https://docs.google.com/spreadsheets/u/1/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/htmlview)
 2. [IppSec Search](https://ippsec.rocks/?#)
 
+### Submodules Present
+
+1. OSCP Checklist by Jeff Baron (2026)
+   - How to prepare
+   - What to prepare
+2. TJNull's resources used during OSCP (2023)
+   - Tools, scripts, etc
+3. Obsidian Mindmap Collection
+   - AD penetration testing
+   - Privilege Escalation
+   - Webapplication penetration testing
+   - SSTI
+   - File transfer techniques
+   - Pivot / Tunnels
+   - Wireless network pentesting
+
 ## Readings / etc:
 ### Writeup / Blogs:
 1. [OSCP via CPTS by @tiagomanunes](https://tiagomanunes.github.io/articles/oscp-via-cpts/)
