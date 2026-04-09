@@ -3,7 +3,7 @@
 ## Resources
 ### Official OffSec Resources
 
-1. [Candidates Handbook] (https://help.offsec.com/hc/en-us/articles/40393367449108-OSCP-Candidate-Handbook)
+1. [Candidates Handbook](https://help.offsec.com/hc/en-us/articles/40393367449108-OSCP-Candidate-Handbook)
 
 ### Unofficial Resources
 
