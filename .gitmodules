@@ -4,3 +4,6 @@
 [submodule "TJNull-Stuff"]
 	path = TJNull-Stuff
 	url = git@github.com:tjnull/OSCP-Stuff.git
+[submodule "Mindmaps"]
+	path = Mindmaps
+	url = git@github.com:eMVee-NL/MindMap.git
