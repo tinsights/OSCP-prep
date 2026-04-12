@@ -8,7 +8,8 @@
 ### Unofficial Resources
 
 1. [TJNull's list](https://docs.google.com/spreadsheets/u/1/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/htmlview)
-2. [IppSec Search](https://ippsec.rocks/?#)
+2. [Lain's List with community ratings](https://docs.google.com/spreadsheets/d/13YoNQuY6HC5ot-lZiX2tY9pR5mvwnp3xV6lHs78DlqQ/edit?gid=878934599#gid=878934599)
+3. [IppSec Search](https://ippsec.rocks/?#)
 
 ### Submodules Present
 
