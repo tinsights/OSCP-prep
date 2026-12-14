@@ -7,3 +7,9 @@
 [submodule "Mindmaps"]
 	path = Mindmaps
 	url = git@github.com:eMVee-NL/MindMap.git
+[submodule "PrivescCheck"]
+	path = PrivescCheck
+	url = git@github.com:itm4n/PrivescCheck.git
+[submodule "PEASS-ng"]
+	path = PEASS-ng
+	url = git@github.com:peass-ng/PEASS-ng.git
