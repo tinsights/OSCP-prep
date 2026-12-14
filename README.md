@@ -26,6 +26,8 @@
    - File transfer techniques
    - Pivot / Tunnels
    - Wireless network pentesting
+4. [WinPEASS](https://github.com/peass-ng/PEASS-ng/tree/master/winPEAS) and [LinPEASS](https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS)
+5. [PrivescCheck](https://github.com/itm4n/PrivescCheck)
 
 ## Readings / etc:
 ### Writeup / Blogs:
