@@ -264,52 +264,6 @@ fi
 # clipboard alias
 alias clip='xclip -selection clipboard'
 
-# Function to set the target IP globally (writes to a hidden file)
-setboxip() {
-    if [ -z "$1" ]; then
-        echo "Usage setboxip <IP>"
-        return 1
-    fi
-    if [[ "$1" == *":"* ]]; then # if it has an associated port
-        IP_ADDR="${1%:*}"
-        export PORT="${1##*:}"
-    else
-        IP_ADDR="$1"
-    fi
-    echo "$IP_ADDR" > ~/.htb_ip
-    export BOX=$IP_ADDR
-    echo "Target IP set to: $BOX"
-}
-
-# Alias to quickly grab the IP in any NEW or existing tab
-# Use it like: nmap $IP or ping $(target)
-alias target='cat ~/.htb_ip 2>/dev/null'
-export BOX=$(cat ~/.htb_ip 2>/dev/null)
-
-prepbox() {
-    if [ -z "$1" ] || [ -z "$2" ]; then
-        echo "Usage: prepbox <MachineName> <IP>"
-        return 1
-    fi
-
-    local MACHINE_NAME=$1
-    local IP=$2
-
-    # 1. Set the Target IP (reusing your logic)
-    setboxip "$IP"
-
-    # 2. Create Folder Structure
-    # -p ensures it doesn't error if the folder exists
-    mkdir -p "$MACHINE_NAME"/{nmap,exploits,loot,scripts,notes}
-    cd "$MACHINE_NAME" || return
-
-    echo "Folders created. Switched to $(pwd)"
-    echo "Starting session log: session.log"
-
-    # 3. Start Session Recording
-    # -a appends so you don't overwrite if you restart the lab
-    script -a session.log
-}
 
 getnet() {
     if [ -z $1 ]; then
@@ -328,27 +282,46 @@ getports() {
 	echo $PORTS
 }
 
-# what dis do :points down:
-export NMAP_PRIVILEGED=""
-nmapfast() {
-  nmap_output=nmap/tcp_full
-  command nmap -sS -n --disable-arp-ping --source-port=53 -Pn -T4 --min-rate 1000 -p- -v $1 -oA $nmap_output \
-    | sed -u 's|[0-9]\+/tcp|\x1b\[1;32m\0\x1b\[0m|'
-  ports=$(cat $nmap_output \
-    | grep ^[1-9] \
-    | cut -d/ -f1 \
-    | xargs \
-    | sed 's/ /,/g')
-  echo ""
-  echo "======================================="
-  echo ""
-  echo "    PORTS"
-  echo "    -----  \e[1;31m"
-  echo "    $ports \e[0;00m"
-  echo ""
-  grc nmap --disable-arp-ping --source-port=53 -n -Pn -sSCV --min-rate=1000 -T4 -p$ports $1 -v -oA nmap/services
-  echo ""
-  echo "======================================="
-  echo ""
-  command nmap -Pn -sU --top-ports 100 -v $1 | sed -u 's|[0-9]\+/udp|\x1b\[1;34m\0\x1b\[0m|'
+
+alias ossh='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
+
+prepbox() {
+    if [[ $# -ne 2 ]]; then
+        echo "Usage: prepbox <name> <ip>"
+        return 1
+    fi
+
+    local name="$1"
+    local ip="$2"
+    local dir="./$name"
+
+    # Create box directory structure
+    mkdir -p "$dir"/{scans} || return 1
+
+    # Create .envrc
+    cat > "$dir/.envrc" <<EOF
+export NAME="$name"
+export BOX="$ip"
+export KALI=\$(ip -4 route get "\$BOX" | awk '{for(i=1;i<=NF;i++) if(\$i=="src") print \$(i+1)}')
+export SCANS="\$PWD/scans"
+EOF
+
+    # Authorise direnv
+    (cd "$dir" && direnv allow) || return 1
+
+    echo "[+] Prepared box: $name ($ip)"
+    echo "[+] Directory: $dir"
+
+    # Enter the box directory
+    cd "$dir"
+    sudo grc nmap -sSCV -Pn -p- -v --open -T4 $BOX -oA scans/nmap_full
 }
+
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"
+eval "$(direnv hook zsh)"
+
+
+
