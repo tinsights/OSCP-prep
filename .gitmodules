@@ -13,3 +13,12 @@
 [submodule "PEASS-ng"]
 	path = PEASS-ng
 	url = git@github.com:peass-ng/PEASS-ng.git
+[submodule "tools/mimipenguin"]
+	path = tools/mimipenguin
+	url = https://github.com/huntergregal/mimipenguin
+[submodule "tools/exploits/PwnKit"]
+	path = tools/exploits/PwnKit
+	url = git@github.com:ly4k/PwnKit.git
+[submodule "tools/username-anarchy"]
+	path = tools/username-anarchy
+	url = git@github.com:urbanadventurer/username-anarchy.git
